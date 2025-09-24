@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMOOTH PODCASTINATOR! - Animation Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Gradual Spacing Animation */
+        .gradual-spacing-container {
+            display: flex;
+            gap: 0.25rem;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gradual-spacing-char {
+            opacity: 0;
+            transform: translateX(-18px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gradual-spacing-char.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* White color for title - no blur */
+        .gradual-spacing-container {
+            color: white;
+            font-weight: 700;
+        }
+        
+        .gradual-spacing-char.space {
+            width: 0.5rem;
+        }
+        
+        /* Hover effect to restart animation */
+        .gradual-spacing-container:hover .gradual-spacing-char {
+            animation: bounce 0.6s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* Animated Gradient Border Button */
+        .animated-gradient-button {
+            position: relative;
+            display: inline-block;
+            border-radius: 12px;
+            padding: 3px;
+            background: #3b82f6;
+            overflow: hidden;
+        }
+        
+        .animated-gradient-button::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(from 0deg, #3b82f6, #1d4ed8, #60a5fa, #3b82f6);
+            border-radius: 12px;
+            animation: spin 3s linear infinite;
+            z-index: -1;
+        }
+        
+        .animated-gradient-button:hover::before {
+            animation-play-state: paused;
+        }
+        
+        .animated-gradient-button-inner {
+            position: relative;
+            background: #3b82f6;
+            color: white;
+            font-weight: 500;
+            font-size: 1.125rem;
+            border-radius: 10px;
+            padding: 1rem 2rem;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            z-index: 1;
+        }
+        
+        .animated-gradient-button-inner:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center" style="background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); background-size: 400% 400%; animation: gradient 15s ease infinite;">
+    <div class="text-center">
+        <div class="mb-8">
+            <span class="text-6xl">🎙️</span>
+        </div>
+        
+        <h1 class="text-4xl font-bold mb-4">
+            <div id="animated-title" class="gradual-spacing-container">
+                <!-- Animated title will be inserted here -->
+            </div>
+        </h1>
+        
+        <p class="text-lg text-slate-600 mb-8">
+            Click the title to restart the animation!
+        </p>
+        
+        <div class="space-x-4 mb-8">
+            <button onclick="changeLanguage('vi')" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                Tiếng Việt
+            </button>
+            <button onclick="changeLanguage('zh')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                中文
+            </button>
+            <button onclick="changeLanguage('en')" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                English
+            </button>
+        </div>
+        
+        <!-- Animated Gradient Button Demo -->
+        <div class="animated-gradient-button w-full max-w-md mx-auto">
+            <button class="animated-gradient-button-inner w-full">
+                🚀 Start Processing
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'vi';
+        
+        // Hàm tạo hiệu ứng tiêu đề dần dần
+        function createGradualSpacingAnimation(text, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            // Xóa nội dung hiện tại
+            container.innerHTML = '';
+            
+            // Tách từng ký tự
+            const characters = text.split('');
+            
+            characters.forEach((char, index) => {
+                const charElement = document.createElement('span');
+                charElement.className = 'gradual-spacing-char';
+                
+                if (char === ' ') {
+                    charElement.className += ' space';
+                    charElement.innerHTML = '&nbsp;';
+                } else {
+                    charElement.textContent = char;
+                }
+                
+                container.appendChild(charElement);
+                
+                // Tạo hiệu ứng dần dần với độ trễ
+                setTimeout(() => {
+                    charElement.classList.add('animate');
+                }, index * 80); // 80ms delay giữa mỗi ký tự để mượt mà hơn
+            });
+        }
+        
+        // Khởi tạo hiệu ứng tiêu đề
+        function initializeTitleAnimation() {
+            const titleTexts = {
+                vi: 'SMOOTH PODCASTINATOR!',
+                zh: 'SMOOTH PODCASTINATOR!', 
+                en: 'SMOOTH PODCASTINATOR!'
+            };
+            
+            const titleText = titleTexts[currentLang] || titleTexts['en'];
+            createGradualSpacingAnimation(titleText, 'animated-title');
+            
+            // Thêm sự kiện click để khởi động lại hiệu ứng
+            const animatedTitle = document.getElementById('animated-title');
+            if (animatedTitle) {
+                animatedTitle.addEventListener('click', () => {
+                    // Xóa hiệu ứng hiện tại
+                    const chars = animatedTitle.querySelectorAll('.gradual-spacing-char');
+                    chars.forEach(char => {
+                        char.classList.remove('animate');
+                    });
+                    
+                    // Khởi động lại hiệu ứng sau một chút
+                    setTimeout(() => {
+                        initializeTitleAnimation();
+                    }, 50);
+                });
+                
+                // Thêm cursor pointer để người dùng biết có thể click
+                animatedTitle.style.cursor = 'pointer';
+            }
+        }
+        
+        function changeLanguage(lang) {
+            currentLang = lang;
+            initializeTitleAnimation();
+        }
+        
+        // Khởi tạo khi trang tải
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTitleAnimation();
+        });
+    </script>
+</body>
+</html>
